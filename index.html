@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Godson Uzoezie — Developer & Founder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #080C10; --surface: #0E1419; --border: #1C2530;
+      --gold: #E8B84B; --gold-dim: #9A7A31; --text: #E8EDF2;
+      --muted: #5A6B7A; --green: #3DD68C; --blue: #4DA8FF;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Mono', monospace; min-height: 100vh; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.4; }
+    body::after { content: ''; position: fixed; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.3; pointer-events: none; z-index: 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(8,12,16,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 16px 0; }
+    nav .inner { max-width: 900px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--gold); letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 140px 0 80px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-dim); padding: 6px 14px; border-radius: 2px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.1s; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s; }
+    h1 .line2 { display: block; color: transparent; -webkit-text-stroke: 1.5px var(--muted); }
+    .hero-desc { font-size: 0.9rem; line-height: 1.8; color: var(--muted); max-width: 520px; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.6s ease forwards 0.3s; }
+    .hero-desc span { color: var(--text); }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s ease forwards 0.4s; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--gold); color: var(--bg); }
+    .btn-primary:hover { background: #F0C96A; transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 60px 0; opacity: 0; animation: fadeUp 0.6s ease forwards 0.5s; }
+    .stat { background: var(--surface); padding: 28px 24px; text-align: center; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--gold); display: block; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; display: block; }
+    section { padding: 60px 0; border-top: 1px solid var(--border); }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; display: flex; align-items: center; gap: 12px; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.1; margin-bottom: 16px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .about-text { font-size: 0.85rem; line-height: 1.9; color: var(--muted); }
+    .about-text p+p { margin-top: 16px; }
+    .about-text span { color: var(--text); }
+    .about-details { display: flex; flex-direction: column; gap: 12px; }
+    .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); font-size: 0.75rem; }
+    .detail-key { color: var(--muted); }
+    .detail-val { color: var(--text); }
+    .detail-val.active { color: var(--green); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--border); padding: 20px; transition: border-color 0.2s; }
+    .skill-card:hover { border-color: var(--gold-dim); }
+    .skill-icon { font-size: 1.4rem; margin-bottom: 12px; }
+    .skill-name { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+    .skill-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.6; }
+    .skill-level { margin-top: 12px; height: 2px; background: var(--border); overflow: hidden; }
+    .skill-level-fill { height: 100%; background: var(--gold); }
+    .certs-list { display: flex; flex-direction: column; gap: 12px; }
+    .cert-item { display: flex; align-items: center; gap: 20px; padding: 20px; background: var(--surface); border: 1px solid var(--border); transition: border-color 0.2s; text-decoration: none; color: inherit; }
+    .cert-item:hover { border-color: var(--gold-dim); }
+    .cert-badge { width: 44px; height: 44px; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .cert-info { flex: 1; }
+    .cert-name { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; margin-bottom: 3px; }
+    .cert-org { font-size: 0.7rem; color: var(--muted); }
+    .cert-link { font-size: 0.62rem; color: var(--gold); margin-top: 4px; display: block; }
+    .cert-status { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; white-space: nowrap; }
+    .status-earned { background: rgba(61,214,140,0.1); color: var(--green); border: 1px solid rgba(61,214,140,0.2); }
+    .status-active { background: rgba(77,168,255,0.1); color: var(--blue); border: 1px solid rgba(77,168,255,0.2); }
+    .status-target { background: rgba(232,184,75,0.1); color: var(--gold); border: 1px solid rgba(232,184,75,0.2); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); padding: 24px; transition: all 0.2s; position: relative; overflow: hidden; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s ease; }
+    .project-card:hover::before { transform: scaleY(1); }
+    .project-card:hover { border-color: var(--gold-dim); }
+    .project-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+    .project-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.6rem; letter-spacing: 0.08em; padding: 3px 8px; border: 1px solid var(--border); color: var(--muted); text-transform: uppercase; }
+    .project-coming { opacity: 0.4; cursor: default; }
+    .project-coming::before { display: none; }
+    .coming-label { position: absolute; top: 16px; right: 16px; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 3px 8px; }
+    .goals-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .goal-card { background: var(--surface); border: 1px solid var(--border); padding: 24px; }
+    .goal-year { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: transparent; -webkit-text-stroke: 1px var(--border); margin-bottom: 12px; }
+    .goal-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+    .goal-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.7; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contact-card { background: var(--surface); border: 1px solid var(--border); padding: 20px; text-decoration: none; color: inherit; display: flex; align-items: center; gap: 16px; transition: all 0.2s; }
+    .contact-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+    .contact-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--bg); border: 1px solid var(--border); flex-shrink: 0; font-size: 1.1rem; }
+    .contact-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .contact-val { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; }
+    footer p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+    footer span { color: var(--gold); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media(max-width:640px){
+      h1{font-size:2.6rem}
+      .about-grid,.skills-grid,.projects-grid,.goals-grid,.contact-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="nav-logo">GU_</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certs">Certs</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-tag">Available for opportunities · Port Harcourt, Nigeria 🇳🇬</div>
+    <h1>Godson<br/><span class="line2">Uzoezie</span></h1>
+    <p class="hero-desc">
+      <span>Software Developer · AI Engineer · Cybersecurity Analyst</span> in training.
+      Building the skills to create technology that solves real African problems —
+      and the <span>founder mindset</span> to bring it to market.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats reveal">
+    <div class="stat">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Certs Earned</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2026</span>
+      <span class="stat-label">Currently Active</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Founder Ambition</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">01 — About</div>
+    <div class="about-grid reveal">
+      <div>
+        <h2>Building at the intersection of AI, Security & Software.</h2>
+        <br/>
+        <div class="about-text">
+          <p>I'm <span>Godson Uzoezie</span>, a developer and aspiring founder based in <span>Port Harcourt, Nigeria</span>. I'm on a deliberate path to master three pillars of modern tech — software development, cybersecurity, and AI engineering.</p>
+          <p>Currently enrolled in the <span>Power Learn Project</span> AI Safari and Software Development program, holding two <span>Udacity AWS AI certifications</span>, and building real-world AI projects that solve practical problems.</p>
+          <p>My long-term goal is to <span>found a tech company</span> that leverages AI to solve real problems across Africa — backed by deep technical skills, not just surface-level tools.</p>
+        </div>
+      </div>
+      <div class="about-details">
+        <div class="detail-row"><span class="detail-key">Status</span><span class="detail-val active">● Actively Learning</span></div>
+        <div class="detail-row"><span class="detail-key">Location</span><span class="detail-val">Port Harcourt, Nigeria 🇳🇬</span></div>
+        <div class="detail-row"><span class="detail-key">Program</span><span class="detail-val">Power Learn Project</span></div>
+        <div class="detail-row"><span class="detail-key">Focus</span><span class="detail-val">AI + Security + Dev</span></div>
+        <div class="detail-row"><span class="detail-key">Goal</span><span class="detail-val">Tech Founder</span></div>
+        <div class="detail-row"><span class="detail-key">Open to</span><span class="detail-val">Internships · Collabs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">02 — Skills</div>
+    <h2 class="reveal">What I'm building with.</h2>
+    <br/>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-desc">Core language for AI, automation, and backend logic.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:40%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">Generative AI (AWS)</div>
+        <div class="skill-desc">Hands-on experience with AWS AI tools and generative AI via Udacity.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:45%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <div class="skill-name">AWS Cloud</div>
+        <div class="skill-desc">AWS AI services, cloud infrastructure, and deployment fundamentals.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:35%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Web Development</div>
+        <div class="skill-desc">HTML, CSS, JavaScript — building the frontend layer.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:35%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🛡️</div>
+        <div class="skill-name">Cybersecurity</div>
+        <div class="skill-desc">SOC fundamentals, threat detection, ethical hacking basics.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:20%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">Linux / Termux</div>
+        <div class="skill-desc">Command line, scripting, and mobile dev environment.</div>
+        <div class="skill-level"><div class="skill-level-fill" style="width:30%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTS -->
+  <section id="certs">
+    <div class="section-label">03 — Certifications</div>
+    <h2 class="reveal">My credentials & roadmap.</h2>
+    <br/>
+    <div class="certs-list reveal">
+
+      <a class="cert-item" href="https://www.udacity.com/certificate/e/b230b916-8152-11f0-903f-13b6b4721209" target="_blank">
+        <div class="cert-badge" style="background:rgba(61,214,140,0.1)">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Future AWS AI Engineer Nano Degree</div>
+          <div class="cert-org">Udacity · 2025</div>
+          <span class="cert-link">View Certificate ↗</span>
+        </div>
+        <span class="cert-status status-earned">Earned</span>
+      </a>
+
+      <a class="cert-item" href="https://www.udacity.com/certificate/e/a7f2b644-5cc1-11f0-a601-f72070e85c1f" target="_blank">
+        <div class="cert-badge" style="background:rgba(61,214,140,0.1)">🏅</div>
+        <div class="cert-info">
+          <div class="cert-name">Introducing Generative AI with AWS</div>
+          <div class="cert-org">Udacity · 2025</div>
+          <span class="cert-link">View Certificate ↗</span>
+        </div>
+        <span class="cert-status status-earned">Earned</span>
+      </a>
+
+      <div class="cert-item">
+        <div class="cert-badge" style="background:rgba(77,168,255,0.1)">🎓</div>
+        <div class="cert-info">
+          <div class="cert-name">PLP AI Safari + Software Development</div>
+          <div class="cert-org">Power Learn Project · 2026</div>
+        </div>
+        <span class="cert-status status-active">In Progress</span>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-badge" style="background:rgba(232,184,75,0.1)">🔐</div>
+        <div class="cert-info">
+          <div class="cert-name">CompTIA Security+</div>
+          <div class="cert-org">CompTIA · Target: 2026–2027</div>
+        </div>
+        <span class="cert-status status-target">Target</span>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-badge" style="background:rgba(232,184,75,0.1)">☁️</div>
+        <div class="cert-info">
+          <div class="cert-name">AWS Developer Associate</div>
+          <div class="cert-org">Amazon Web Services · Target: 2027</div>
+        </div>
+        <span class="cert-status status-target">Target</span>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-badge" style="background:rgba(232,184,75,0.1)">🤖</div>
+        <div class="cert-info">
+          <div class="cert-name">Google Professional ML Engineer</div>
+          <div class="cert-org">Google Cloud · Long-term Goal</div>
+        </div>
+        <span class="cert-status status-target">Goal Cert</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">04 — Projects</div>
+    <h2 class="reveal">Things I've built.</h2>
+    <br/>
+    <div class="projects-grid reveal">
+
+      <div class="project-card">
+        <div class="project-title">Smart Budget Buddy</div>
+        <div class="project-desc">An AI-powered budgeting assistant built during the Udacity AWS AI Engineer Nano Degree. Helps users track, manage, and plan their finances intelligently using AWS AI services.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">AWS AI</span><span class="tag">Generative AI</span><span class="tag">Udacity</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">Intelligent Document Querying System</div>
+        <div class="project-desc">A document intelligence system built during the Udacity AWS AI program. Enables users to query and extract insights from documents using AI-powered natural language search.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">AWS AI</span><span class="tag">NLP</span><span class="tag">Udacity</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title">Portfolio Website</div>
+        <div class="project-desc">This personal developer portfolio — built with HTML, CSS, and JavaScript. Hosted on GitHub Pages as a living record of my growth.</div>
+        <div class="project-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span>
+        </div>
+      </div>
+
+      <div class="project-card project-coming">
+        <span class="coming-label">Coming Soon</span>
+        <div class="project-title">PLP Capstone Project</div>
+        <div class="project-desc">Software development capstone project from the Power Learn Project program. Details coming soon.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">PLP</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="goals">
+    <div class="section-label">05 — Roadmap</div>
+    <h2 class="reveal">Where I'm going.</h2>
+    <br/>
+    <div class="goals-grid reveal">
+      <div class="goal-card">
+        <div class="goal-year">2026</div>
+        <div class="goal-title">Foundation</div>
+        <div class="goal-desc">Complete PLP Software Dev program. Earn CompTIA Security+. Build and ship real projects on GitHub.</div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-year">2027</div>
+        <div class="goal-title">Specialization</div>
+        <div class="goal-desc">AWS Developer Associate. First junior role or freelance work. Go deep on SOC analysis and cloud engineering.</div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-year">2028+</div>
+        <div class="goal-title">Founder</div>
+        <div class="goal-desc">Google ML Engineer cert. Launch a tech product. Build something that matters for Africa.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">06 — Contact</div>
+    <h2 class="reveal">Let's connect.</h2>
+    <br/>
+    <div class="contact-grid reveal">
+
+      <a href="mailto:godsononmichael@gmail.com" class="contact-card">
+        <div class="contact-icon">@</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">godsononmichael@gmail.com</div>
+        </div>
+      </a>
+
+      <a href="https://github.com/godsonomichael" target="_blank" class="contact-card">
+        <div class="contact-icon">⌥</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-val">godsonomichael</div>
+        </div>
+      </a>
+
+      <a href="https://www.linkedin.com/in/godson-uzoezie" target="_blank" class="contact-card">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val">godson-uzoezie</div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/2348144514277" target="_blank" class="contact-card">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val">+234 814 451 4277</div>
+        </div>
+      </a>
+
+      <a href="https://t.me/mikeyedi" target="_blank" class="contact-card">
+        <div class="contact-icon">✈</div>
+        <div>
+          <div class="contact-label">Telegram</div>
+          <div class="contact-val">@mikeyedi</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Built by <span>Godson Uzoezie</span> · Port Harcourt, Nigeria 🇳🇬 · 2026</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
